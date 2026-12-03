@@ -2,25 +2,26 @@
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { api, fmtTime, fmtDateTime, money, todayISO } from '@/lib/api';
+import { api, errorMessage, fmtTime, fmtDateTime, money, todayISO } from '@/lib/api';
+import type { Doctor, Slot } from '@/lib/types';
 import { useAuth } from '@/components/AuthProvider';
 
 export default function BookDoctor() {
-  const { id } = useParams();
+  const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const { user } = useAuth();
-  const [doctor, setDoctor] = useState(null);
+  const [doctor, setDoctor] = useState<Doctor | null>(null);
   const [date, setDate] = useState(todayISO());
-  const [slots, setSlots] = useState(null);
-  const [slot, setSlot] = useState(null);
+  const [slots, setSlots] = useState<Slot[] | null>(null);
+  const [slot, setSlot] = useState<string | null>(null);
   const [reason, setReason] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => { api(`/doctors/${id}`).then(setDoctor).catch((e) => setError(e.message)); }, [id]);
+  useEffect(() => { api<Doctor>(`/doctors/${id}`).then(setDoctor).catch((e) => setError(errorMessage(e))); }, [id]);
   useEffect(() => {
     setSlots(null); setSlot(null);
-    api(`/doctors/${id}/slots?date=${date}`).then(setSlots).catch((e) => setError(e.message));
+    api<Slot[]>(`/doctors/${id}/slots?date=${date}`).then(setSlots).catch((e) => setError(errorMessage(e)));
   }, [id, date]);
 
   async function book() {
@@ -29,8 +30,8 @@ export default function BookDoctor() {
       await api('/appointments', { method: 'POST', body: { doctorId: id, date, startsAt: slot, reason } });
       router.push('/appointments?booked=1');
     } catch (e) {
-      setError(e.message); setBusy(false);
-      api(`/doctors/${id}/slots?date=${date}`).then(setSlots); setSlot(null);
+      setError(errorMessage(e)); setBusy(false);
+      api<Slot[]>(`/doctors/${id}/slots?date=${date}`).then(setSlots).catch(() => {}); setSlot(null);
     }
   }
 

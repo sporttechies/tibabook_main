@@ -3,6 +3,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useAuth } from './AuthProvider';
 
+const DASHBOARD = process.env.NEXT_PUBLIC_DASHBOARD_URL;
+
 export default function Nav() {
   const { user, signOut } = useAuth();
   return (
@@ -14,7 +16,9 @@ export default function Nav() {
       <nav>
         {user ? (
           <>
-            <Link href="/appointments">{user.role === 'doctor' ? 'My schedule' : 'My appointments'}</Link>
+            {user.role === 'patient'
+              ? <Link href="/appointments">My appointments</Link>
+              : DASHBOARD && <a href={DASHBOARD}>Open dashboard</a>}
             <button className="link" onClick={signOut}>Sign out</button>
           </>
         ) : (

@@ -1,14 +1,9 @@
-# TibaBook Web (Next.js 14, App Router)
+# TibaBook Web (Next.js 14, TypeScript): patient site
 
-## Setup
-    cp .env.example .env.local   # point NEXT_PUBLIC_API_URL at the API
+    cp .env.example .env.local
     npm install
-    npm run dev                  # http://localhost:3000
+    npm run dev          # http://localhost:3000
+    npm run typecheck
 
-Production: `npm run build && npm start`.
-
-Theme colors (taken from the logo) are CSS variables at the top of `app/globals.css`:
-blue `#208dea`, teal `#10c7a9`.
-
-Pages: `/` find doctors, `/doctors/[id]` pick a slot and book, `/login`, `/register`,
-`/appointments` (patients see their bookings, doctors see their schedule).
+Doctors and admins use the separate `tibabook-dashboard` app (doctor.tibabook.com).
+Theme colors from the logo are CSS variables at the top of `app/globals.css`.
