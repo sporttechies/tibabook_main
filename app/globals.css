@@ -114,3 +114,12 @@ button.link:hover { color: var(--ink); }
 @media (prefers-reduced-motion: no-preference) {
   .btn, .slot, .chip, .card, input { transition: background .15s, border-color .15s, box-shadow .15s; }
 }
+
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 1rem; }
+.consent { display: flex; gap: .65rem; align-items: flex-start; font-weight: 500; margin-top: 1.1rem; }
+.consent input { width: 1.2rem; height: 1.2rem; margin-top: .2rem; flex: none; accent-color: var(--blue-btn); }
+.kvs { margin: 1rem 0; display: grid; gap: .1rem; }
+.kv { display: grid; grid-template-columns: 140px 1fr; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.kv dt { color: var(--muted); font-size: .9rem; }
+.kv dd { margin: 0; font-weight: 600; }
+@media print { .nav, .footer, .actions { display: none; } body { background: #fff; } }

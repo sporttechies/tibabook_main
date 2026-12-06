@@ -1,9 +1,10 @@
-# TibaBook Web (Next.js 14, TypeScript): patient site
+# TibaBook (public patient app): Next.js 14, TypeScript
 
     cp .env.example .env.local
     npm install
     npm run dev          # http://localhost:3000
     npm run typecheck
 
-Doctors and admins use the separate `tibabook-dashboard` app (doctor.tibabook.com).
-Theme colors from the logo are CSS variables at the top of `app/globals.css`.
+Pages: `/` hospital directory, `/h/<slug>` a hospital and its doctors (this is the link and QR code hospitals share),
+`/book/<doctorId>` choose a time and fill the patient form, `/booked/<ref>` confirmation.
+Patients book as guests, no account needed. Payment arrives in Part 4.
